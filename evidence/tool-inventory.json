@@ -1,0 +1,386 @@
+[
+  {
+    "name": "campaign_state",
+    "line": 99,
+    "category": "offline read",
+    "route": "\u2014",
+    "action": null,
+    "description": "The current position in the player's Terra Invicta campaign: date, faction, resources, councilors and their assignments, control points held, nations in play, research, objectives, standings, and the recent in-game log. Returns Markdown."
+  },
+  {
+    "name": "campaign_changes",
+    "line": 111,
+    "category": "offline read",
+    "route": "\u2014",
+    "action": null,
+    "description": "What changed between the current save and the previous snapshot of the same campaign: resource movement, councilor and mission outcomes, control points taken or lost, rival standings, research and objectives completed, and new log entries. Requires the tiassist watch service to have recorded at least one earlier snapshot. Returns Markdown."
+  },
+  {
+    "name": "campaign_alerts",
+    "line": 121,
+    "category": "offline read",
+    "route": "\u2014",
+    "action": null,
+    "description": "The ranked short list of things wanting the player's attention right now, each with a level of high, good, info or low. Combines changes since the last save with standing conditions such as an idle councilor."
+  },
+  {
+    "name": "campaign_history",
+    "line": 131,
+    "category": "offline read",
+    "route": "\u2014",
+    "action": null,
+    "description": "Recorded campaigns and how many snapshots exist for each, with the latest in-game date reached. Useful for telling separate playthroughs apart."
+  },
+  {
+    "name": "game_search",
+    "line": 146,
+    "category": "offline read",
+    "route": "\u2014",
+    "action": null,
+    "description": "Search Terra Invicta's own game data by name \u2014 techs, projects, orgs, missions, traits, councilor types, hab modules, objectives, effects, nations, factions, drives and narrative events. Returns matching ids to pass to game_lookup. Optionally restrict to one kind."
+  },
+  {
+    "name": "game_lookup",
+    "line": 159,
+    "category": "offline read",
+    "route": "\u2014",
+    "action": null,
+    "description": "The full record for one entry in Terra Invicta's game data, by its id from game_search: display name, the game's own summary and description text, and its template fields such as research cost, prerequisites and effects."
+  },
+  {
+    "name": "bridge_status",
+    "line": 181,
+    "category": "live read",
+    "route": "GET /ping",
+    "action": null,
+    "description": "Whether the in-game bridge is reachable: game running, plugin loaded, and a campaign in memory. Cheap; call it before the other bridge tools if unsure."
+  },
+  {
+    "name": "councilor_missions",
+    "line": 191,
+    "category": "live read",
+    "route": "GET /missions",
+    "action": null,
+    "description": "Live from the running game: the missions a councilor can run right now, each with its resource cost, slider range and the valid targets (first 60). Councilor by name, partial match accepted. Mission ids come back with their display names beside them."
+  },
+  {
+    "name": "councilor_options",
+    "line": 200,
+    "category": "live read",
+    "route": "GET /options",
+    "action": null,
+    "description": "Live from the running game: every mission a councilor could run against one target, with the game's own success chance for each. Target is a nation, councilor, org, region or asset by name."
+  },
+  {
+    "name": "mission_odds",
+    "line": 211,
+    "category": "live read",
+    "route": "GET /odds",
+    "action": null,
+    "description": "Live from the running game: the success chance for one councilor, mission and target, computed by the game's own resolution code, plus a table of chance against resource spend for missions that take a slider. Mission accepts the display name (\"Control Nation\") or the id. Optional spend is the resource amount to evaluate."
+  },
+  {
+    "name": "org_market",
+    "line": 225,
+    "category": "live read",
+    "route": "GET /orgs",
+    "action": null,
+    "description": "Live from the running game: the org marketplace right now \u2014 each org's rolled cost, monthly incomes, councilor stat bonuses, priority bonuses, project slots, granted missions, required traits and restricted ideologies \u2014 plus what each councilor already holds and their Administration."
+  },
+  {
+    "name": "finance",
+    "line": 229,
+    "category": "live read",
+    "route": "GET /finance",
+    "action": null,
+    "description": "Live from the running game: monthly income per resource (Money, Influence, Operations, Boost, Research, Mission Control) broken down into nations (with and without the control point deficit), councilors and their orgs, HQ, habs, diplomacy, unassigned-org upkeep and ships \u2014 the numbers behind the game's top-bar tooltips \u2014 plus the control point capacity ledger: capacity, used, spare, annual Influence cost."
+  },
+  {
+    "name": "habs",
+    "line": 233,
+    "category": "live read",
+    "route": "GET /habs",
+    "action": null,
+    "description": "Live from the running game: our stations and bases \u2014 orbit or site, tier, crew, Mission Control cost, free module slots, and every module with whether it is complete, under construction or unpowered and its completion date. Also current Boost and Mission Control income."
+  },
+  {
+    "name": "research_options",
+    "line": 237,
+    "category": "live read",
+    "route": "GET /research/full",
+    "action": null,
+    "description": "Live from the running game, the full research picture: the three global tech slots by name with cost, accumulated progress, our contribution, the leading faction and completion date; our project slots with progress and completion date (slots 4 and 5 are org-granted and hab-granted and are reported as locked until an org with project capacity or a lab module unlocks them \u2014 a locked slot is not an idle one); every global tech and faction project that could be picked right now with cost, category and prerequisites; finished techs; and research income per month."
+  },
+  {
+    "name": "space_launch_cost",
+    "line": 241,
+    "category": "live read",
+    "route": "GET /space/launchcost",
+    "action": null,
+    "description": "Live from the running game: what it costs to go to a space body, in the game's own numbers \u2014 the prospector probe (Boost, Money, days to survey, whether already prospected), and at named hab sites (comma-separated, or all) the outpost core and chosen modules (default OutpostMiningComplex, FissionPile, SolarCollector) launched from Earth, with transfer time and whether the site is taken. Founding an outpost requires the body to be prospected first."
+  },
+  {
+    "name": "propose_launch_probe",
+    "line": 245,
+    "category": "staging",
+    "route": "POST /space/probe on approval",
+    "action": "launch_probe",
+    "description": "Stage launching a prospector probe to a space body for approval \u2014 the body's Launch Prospector Probe operation. Refuses if the body is already prospected, a probe is en route, the game does not offer it, or it is unaffordable. Preview carries the game's price and survey time."
+  },
+  {
+    "name": "direct_invest_check",
+    "line": 249,
+    "category": "live read",
+    "route": "GET /nation/invest/check",
+    "action": null,
+    "description": "Live from the running game: direct investment into a nation \u2014 the annual cap on bought investment points, how many remain this year, and for each priority (or one named priority) whether we may invest, the price per point in Money/Influence/Operations, how many points we can afford, and how many points complete one unit of that priority. Boost is the priority named LaunchFacilities."
+  },
+  {
+    "name": "propose_direct_invest",
+    "line": 253,
+    "category": "staging",
+    "route": "POST /nation/invest on approval",
+    "action": "direct_invest",
+    "description": "Stage buying investment points into a nation's priority for approval \u2014 the nation panel's Invest button. priority is the internal name (LaunchFacilities for Boost, Unity, Knowledge, Economy, MissionControl, ...); ips is the number of points. Refuses beyond the nation's annual cap or beyond what we can afford. Check direct_invest_check first."
+  },
+  {
+    "name": "councilor_augments",
+    "line": 257,
+    "category": "live read",
+    "route": "GET /councilor/augments",
+    "action": null,
+    "description": "Live from the running game: a councilor's augment screen \u2014 XP on hand, attributes, traits, control-point-cap contribution (Persuasion + Command + Administration), and every option the game offers: +1 to an attribute (flat XP) or a trait to gain, upgrade or remove, with XP and resource costs and affordability. Coup and Increase Unrest roll on Command; Control Nation and Public Campaign on Persuasion; Purge on Espionage."
+  },
+  {
+    "name": "propose_augment",
+    "line": 261,
+    "category": "staging",
+    "route": "POST /councilor/augment on approval",
+    "action": "augment_councilor",
+    "description": "Stage spending a councilor's XP for approval \u2014 the augment screen's button. Give exactly one of stat (Persuasion, Command, Administration, Science, Investigation, Espionage, Security) for +1, or trait (name or id) to gain/upgrade/remove. Preview carries the option's cost and affordability."
+  },
+  {
+    "name": "hab_build_check",
+    "line": 265,
+    "category": "live read",
+    "route": "POST /hab/build/check",
+    "action": null,
+    "description": "Live from the running game: price and validate a hab module before building it \u2014 the slot the game would use, whether it would replace an existing module (a base has only ONE mine slot), cost from Earth (transfer time included) versus built in space from the stockpile with Boost covering the shortfall, the module's power and crew, and any blockers."
+  },
+  {
+    "name": "propose_build_module",
+    "line": 269,
+    "category": "staging",
+    "route": "POST /hab/build on approval",
+    "action": "build_hab_module",
+    "description": "Stage building a module at one of our habs for approval. pay: 'earth', 'space' (stockpile first, Boost covers the shortfall) or 'auto' (default: the cheaper in Boost that we can afford). Set upgrade=true to REPLACE the module already in the slot the game picks \u2014 that is how a core upgrade (Outpost Core to Settlement Core, Platform Core to Orbital Core) or a mine upgrade is done; the game then prices it at the two-thirds upgrade rate. Preview shows both prices, the slot, and anything blocking it."
+  },
+  {
+    "name": "recruits",
+    "line": 273,
+    "category": "live read",
+    "route": "GET /recruits",
+    "action": null,
+    "description": "Live from the running game: the recruit screen \u2014 council size and cap (4, +1 Clandestine Cells, +1 Covert Operations, max 6), empty slots, and each candidate's class, attributes, cap contribution, traits, missions (flags for Increase Unrest and Coup), and hire cost."
+  },
+  {
+    "name": "propose_recruit",
+    "line": 277,
+    "category": "staging",
+    "route": "POST /recruit on approval",
+    "action": "recruit_councilor",
+    "description": "Stage hiring a recruit candidate for approval \u2014 the recruit screen's button. Refuses when the council is full or the hire cost is unaffordable. Check recruits first."
+  },
+  {
+    "name": "research_selectable",
+    "line": 281,
+    "category": "live read",
+    "route": "GET /research/selectable",
+    "action": null,
+    "description": "Live from the running game: exactly what the project picker offers for a project slot (3 = HQ, 4 = org-granted, 5 = hab-granted; omit for the best empty slot) \u2014 the game's own SelectableProjects list with names, categories and costs \u2014 plus each slot's state and whether it needs a new project. Use this to see why a project does or does not appear in the in-game picker."
+  },
+  {
+    "name": "propose_set_project",
+    "line": 285,
+    "category": "staging",
+    "route": "POST /research/project on approval",
+    "action": "set_project",
+    "description": "Stage putting a project into a research slot for approval \u2014 the picker's Select Project button. Project by display name or id (e.g. 'Outpost Mining Complex' or Project_OutpostMiningComplex); slot 3, 4 or 5. Refuses locked slots and projects the picker would not offer."
+  },
+  {
+    "name": "research_slots",
+    "line": 289,
+    "category": "live read",
+    "route": "GET /research",
+    "action": null,
+    "description": "Live from the running game: the six research slots (0\u20132 global techs, 3\u20135 faction projects), what is in each, and its priority weight 0\u20133."
+  },
+  {
+    "name": "nation_control_points",
+    "line": 293,
+    "category": "live read",
+    "route": "GET /nation/controlpoints",
+    "action": null,
+    "description": "Live from the running game: a nation's control points \u2014 index, type, owner, whether it is ours and whether it is the executive point."
+  },
+  {
+    "name": "nation_diplomacy",
+    "line": 297,
+    "category": "live read",
+    "route": "GET /nation/diplomacy",
+    "action": null,
+    "description": "Live from the running game: a nation's diplomacy \u2014 who holds its executive, its rivals (each with whether the rivalry can be ended now, whether the other side is also ours so consent is automatic, the game's own agree chance otherwise, and any cooldown), allies, wars, federation, nations it could ally with or declare rivals, and the Influence cost of a relationship change. Rivalries block alliances and federation and allow war; they also cost cohesion."
+  },
+  {
+    "name": "priority_presets",
+    "line": 301,
+    "category": "live read",
+    "route": "GET /presets",
+    "action": null,
+    "description": "The priority preset names the game knows, for apply_nation_preset."
+  },
+  {
+    "name": "propose_research_priority",
+    "line": 305,
+    "category": "staging",
+    "route": "POST /research/priority on approval",
+    "action": "set_research_priority",
+    "description": "Stage a research priority change for the player's approval: slot 0\u20135, weight 0\u20133. Returns the proposal with a preview of the current slots."
+  },
+  {
+    "name": "propose_nation_preset",
+    "line": 309,
+    "category": "staging",
+    "route": "POST /nation/preset on approval",
+    "action": "apply_nation_preset",
+    "description": "Stage applying a priority preset to one of our control points for approval. Use nation_control_points for the index and priority_presets for names."
+  },
+  {
+    "name": "propose_nation_priorities",
+    "line": 313,
+    "category": "staging",
+    "route": "POST /nation/priorities on approval",
+    "action": "set_nation_priorities",
+    "description": "Stage setting individual priority weights on one of our control points, e.g. {\"Economy\": 2, \"Knowledge\": 3}. Pass priorities as a JSON object string. Use nation_control_points to see the current values."
+  },
+  {
+    "name": "propose_abandon_nation",
+    "line": 317,
+    "category": "staging",
+    "route": "POST /nation/abandon on approval",
+    "action": "abandon_nation",
+    "description": "Stage abandoning ALL our control points in a nation for approval \u2014 the in-game Abandon Nation button. The points keep their owner but give no benefits, are easier to purge, and cost nothing against the control point cap for the abandon period. auto_renew mirrors the Auto-Renew Abandon checkbox."
+  },
+  {
+    "name": "org_check",
+    "line": 321,
+    "category": "live read",
+    "route": "GET /orgs/check",
+    "action": null,
+    "description": "Live from the running game: whether an org on the market (or in our unassigned pool) can be bought for a councilor \u2014 its full record, the cost after discounts, whether we can afford it, and the councilor's eligibility (traits, ideology) and spare Administration capacity, with the game's own reason if not. Use org_market to see names first."
+  },
+  {
+    "name": "propose_buy_org",
+    "line": 325,
+    "category": "staging",
+    "route": "POST /orgs/buy on approval",
+    "action": "buy_org",
+    "description": "Stage buying an org for approval \u2014 the org screen's buy button. Org by name from org_market; councilor by name, or leave empty to buy into the faction pool. The preview carries cost, affordability, eligibility and capacity."
+  },
+  {
+    "name": "propose_sell_org",
+    "line": 329,
+    "category": "staging",
+    "route": "POST /orgs/sell on approval",
+    "action": "sell_org",
+    "description": "Stage selling an org for approval: an org a councilor holds (councilor by name) or one in the faction pool (councilor empty). The game refuses if the org is powering a mission in progress."
+  },
+  {
+    "name": "propose_end_rivalry",
+    "line": 333,
+    "category": "staging",
+    "route": "POST /nation/relation on approval",
+    "action": "relation_change",
+    "description": "Stage ending the rivalry between two nations for approval \u2014 the nation panel's Relations \u2192 Normal \u2192 Accept. We must hold the first nation's executive control point; it costs the relationship-change fee in Influence. If we also hold the target's executive it enacts immediately on approval; otherwise the target's government decides on its next turn with the chance shown in the preview. Check nation_diplomacy first."
+  },
+  {
+    "name": "propose_relation_change",
+    "line": 337,
+    "category": "staging",
+    "route": "POST /nation/relation on approval",
+    "action": "relation_change",
+    "description": "Stage any faction-level relation change for approval: change is end_rivalry, propose_alliance, initiate_rivalry or end_alliance, from `nation` (whose executive we hold) toward `target`. Same rules and cost as propose_end_rivalry; alliances need the target's consent, rivalry declarations and alliance endings do not."
+  },
+  {
+    "name": "quicksave",
+    "line": 341,
+    "category": "direct side effect",
+    "route": "POST /save",
+    "action": null,
+    "description": "Write the game's Quicksave right now \u2014 the same call the F5 hotkey makes, to the same Quicksave file. Not staged: it changes nothing inside the campaign. Use it before reading campaign_changes when the player asks for an update, so the read reflects the live game. Refuses if the game says saving is blocked."
+  },
+  {
+    "name": "continue_game",
+    "line": 345,
+    "category": "direct side effect",
+    "route": "POST /continue",
+    "action": null,
+    "description": "From the game's main menu, load the most recent save \u2014 the Continue button. Not staged: it changes nothing inside a campaign. Refuses if a campaign is already loaded."
+  },
+  {
+    "name": "propose_mission",
+    "line": 349,
+    "category": "staging",
+    "route": "POST /mission/assign on approval",
+    "action": "assign_mission",
+    "description": "Stage a councilor mission assignment for approval, with the game's own success chance in the preview. Mission by display name or id; spend is the resource amount for slider missions. Only valid during the mission assignment phase."
+  },
+  {
+    "name": "propose_clear_mission",
+    "line": 353,
+    "category": "staging",
+    "route": "POST /mission/clear on approval",
+    "action": "clear_mission",
+    "description": "Stage clearing a councilor's current assignment (resources refunded) for approval."
+  },
+  {
+    "name": "propose_confirm_missions",
+    "line": 357,
+    "category": "staging",
+    "route": "POST /mission/confirm on approval",
+    "action": "confirm_missions",
+    "description": "Stage confirming this phase's mission assignments \u2014 the equivalent of the in-game Complete Assignments button \u2014 for approval."
+  },
+  {
+    "name": "propose_permanent_assignment",
+    "line": 361,
+    "category": "staging",
+    "route": "POST /councilor/permanent on approval",
+    "action": "set_permanent_assignment",
+    "description": "Stage turning a councilor's permanent assignment on or off for approval \u2014 the game re-issues the councilor's current mission and target every phase while it is on (if the target stays valid and resources suffice). Turning it on ends defense mode for that councilor."
+  },
+  {
+    "name": "list_proposals",
+    "line": 365,
+    "category": "proposal store",
+    "route": "\u2014",
+    "action": null,
+    "description": "Proposals and their status: pending, approved, rejected, executed, failed. Optional status filter."
+  },
+  {
+    "name": "approve_proposal",
+    "line": 369,
+    "category": "proposal store",
+    "route": "Executes the stored action",
+    "action": null,
+    "description": "Execute a pending proposal in the game. ONLY after the player has explicitly approved it in conversation; the second screen is the other way to approve. Returns the proposal with the bridge's result and final status."
+  },
+  {
+    "name": "reject_proposal",
+    "line": 373,
+    "category": "proposal store",
+    "route": "\u2014",
+    "action": null,
+    "description": "Mark a pending proposal rejected."
+  }
+]

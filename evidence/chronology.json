@@ -1,0 +1,156 @@
+{
+  "source_head": "3a12b745bdb0d906673e1e46324467670ecbe438",
+  "reachable_commits_in_exported_log": 30,
+  "milestones": [
+    {
+      "commit_prefix": "3a12b74",
+      "authored_at": "2026-09-24T23:19:48-07:00",
+      "subject": "Plugin 0.11.0: deliberate module upgrades \u2014 upgrade=true on the hab build routes"
+    },
+    {
+      "commit_prefix": "290b2d7",
+      "authored_at": "2026-09-24T19:22:49-07:00",
+      "subject": "Plugin 0.10.0: hab module construction \u2014 POST /hab/build/check and /hab/build"
+    },
+    {
+      "commit_prefix": "58764d6",
+      "authored_at": "2026-09-18T01:04:21-07:00",
+      "subject": "Docs: landscape survey notes, Caves of Qud Marginalia pitch, RimWorld explainer page"
+    },
+    {
+      "commit_prefix": "5dd6eff",
+      "authored_at": "2026-09-15T01:20:56-07:00",
+      "subject": "Session notes for 2026-09-11 to 2026-09-15 campaign play: rendered transcript, summary and lessons, assistant memory snapshot at sign-off"
+    },
+    {
+      "commit_prefix": "baac5a2",
+      "authored_at": "2026-09-13T20:44:16-07:00",
+      "subject": "Plugin 0.9.2: permanent assignment route \u2014 POST /councilor/permanent (SetCouncilorPermanentAssignment); /councilors reports permanentAssignment, repeatOrder and defenseMode. Bridge client, set_permanent_assignment action, MCP tool propose_permanent_assignment. Not yet loaded in the running game."
+    },
+    {
+      "commit_prefix": "d743377",
+      "authored_at": "2026-09-13T20:31:49-07:00",
+      "subject": "Plugin 0.9.1: research routes report the faction's real project cost (GetResearchCost: repeatables cost base x (1 + completions)), not the template base"
+    },
+    {
+      "commit_prefix": "75500ed",
+      "authored_at": "2026-09-13T19:38:20-07:00",
+      "subject": "Plugin 0.9.0: probe launch route \u2014 POST /space/probe runs the body's LaunchProbeOperation via ConfirmOperationAction. Bridge client, launch_probe action with the game's price as preview, MCP tools space_launch_cost and propose_launch_probe."
+    },
+    {
+      "commit_prefix": "d9e3f6d",
+      "authored_at": "2026-09-13T18:01:06-07:00",
+      "subject": "Plugin 0.8.1: read-only /space/launchcost \u2014 the game's own Earth launch costs for a body's probe, outpost core and chosen modules at named sites, with transfer time"
+    },
+    {
+      "commit_prefix": "3b4cc2e",
+      "authored_at": "2026-09-13T17:00:56-07:00",
+      "subject": "Plugin 0.8.0: direct investment routes \u2014 GET /nation/invest/check (price per point, annual cap, affordability per priority) and POST /nation/invest (DirectInvestAction). Bridge client, direct_invest action with preview, MCP tools direct_invest_check and propose_direct_invest."
+    },
+    {
+      "commit_prefix": "94551ea",
+      "authored_at": "2026-09-13T16:38:35-07:00",
+      "subject": "Plugin 0.7.0: augmentation and recruiting routes"
+    },
+    {
+      "commit_prefix": "e9ec851",
+      "authored_at": "2026-09-13T16:14:57-07:00",
+      "subject": "Plugin 0.6.0: project picker routes \u2014 GET /research/selectable (the game's SelectableProjects for a slot, plus slot state) and POST /research/project (SelectProjectForDevelopmentAction, the Select Project button). Bridge client, set_project action with preview, MCP tools research_selectable and propose_set_project."
+    },
+    {
+      "commit_prefix": "3d186d1",
+      "authored_at": "2026-09-13T15:53:10-07:00",
+      "subject": "Plugin 0.5.1: research routes report locked project slots (org-granted, hab-granted) instead of showing them as idle"
+    },
+    {
+      "commit_prefix": "dc6f5a8",
+      "authored_at": "2026-09-13T15:26:58-07:00",
+      "subject": "Plugin 0.5.0: org routes \u2014 check, buy, sell"
+    },
+    {
+      "commit_prefix": "0040515",
+      "authored_at": "2026-09-13T14:07:12-07:00",
+      "subject": "Plugin 0.4.0: diplomacy route \u2014 end rivalries and other relation changes"
+    },
+    {
+      "commit_prefix": "cd6be6e",
+      "authored_at": "2026-09-10T23:48:28-07:00",
+      "subject": "Docs: explainer page, session transcript, README links"
+    },
+    {
+      "commit_prefix": "38ae8a3",
+      "authored_at": "2026-09-10T23:28:20-07:00",
+      "subject": "bridge: send a JSON body on /save so the listener does not answer 411"
+    },
+    {
+      "commit_prefix": "1ec4a67",
+      "authored_at": "2026-09-10T23:06:19-07:00",
+      "subject": "Add full research route (/research/full): named tech slots, project slots with ETA, and all pickable techs/projects"
+    },
+    {
+      "commit_prefix": "c69cbea",
+      "authored_at": "2026-09-10T23:03:02-07:00",
+      "subject": "Add quicksave route (/save): same call and path as the F5 hotkey, with the game's saving-blocked check"
+    },
+    {
+      "commit_prefix": "0356df6",
+      "authored_at": "2026-09-10T22:26:10-07:00",
+      "subject": "Add live habs route (/habs): stations and bases with module build state"
+    },
+    {
+      "commit_prefix": "e360c02",
+      "authored_at": "2026-09-10T21:55:08-07:00",
+      "subject": "Add live finance route (/finance): per-resource monthly income breakdown and control point cap ledger"
+    },
+    {
+      "commit_prefix": "d454025",
+      "authored_at": "2026-09-10T21:42:27-07:00",
+      "subject": "Add live org market route (/orgs) with bridge client and org_market MCP tool"
+    },
+    {
+      "commit_prefix": "20332ab",
+      "authored_at": "2026-09-10T00:39:26-07:00",
+      "subject": "Add abandon-nation route (SelfDisableControlPoints) through plugin, bridge, actions and MCP"
+    },
+    {
+      "commit_prefix": "4a84fd0",
+      "authored_at": "2026-09-07T21:47:52-07:00",
+      "subject": "Command channel: all phases verified end to end"
+    },
+    {
+      "commit_prefix": "a7ed7a1",
+      "authored_at": "2026-09-07T21:39:18-07:00",
+      "subject": "Plugin 0.3.1: spend-aware chance display; log the first real decisions"
+    },
+    {
+      "commit_prefix": "f99912a",
+      "authored_at": "2026-09-07T21:15:02-07:00",
+      "subject": "Plugin 0.3.0: /continue, control-point priorities, flat-cost guard, resources"
+    },
+    {
+      "commit_prefix": "e9ee74c",
+      "authored_at": "2026-09-07T21:09:02-07:00",
+      "subject": "Command channel phases 2-5: writes behind propose-then-approve, panel live"
+    },
+    {
+      "commit_prefix": "7f29dc5",
+      "authored_at": "2026-09-07T20:48:58-07:00",
+      "subject": "Docs: phase 1 build log and README bridge section"
+    },
+    {
+      "commit_prefix": "66f4484",
+      "authored_at": "2026-09-07T20:48:41-07:00",
+      "subject": "Command channel phase 1: live mission odds from the running game"
+    },
+    {
+      "commit_prefix": "188ebc1",
+      "authored_at": "2026-09-07T20:38:33-07:00",
+      "subject": "Command channel phase 0: BepInEx bridge plugin loads under Proton, /ping answers"
+    },
+    {
+      "commit_prefix": "1302772",
+      "authored_at": "2026-09-07T20:01:36-07:00",
+      "subject": "Terra Invicta assistant: read-side tool and the command-channel research"
+    }
+  ]
+}

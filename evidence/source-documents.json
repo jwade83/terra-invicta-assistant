@@ -1,0 +1,120 @@
+{
+  "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+  "verification": "Recovered document bytes checked locally against peer manifest. Full documents remain in local research storage.",
+  "documents": [
+    {
+      "path": "README.md",
+      "sha256": "c16c7b6cf57a2d948f8b53ac74dec51bdd71aedf15f8f80f18787c21d8b833d7",
+      "bytes": 13152,
+      "tracked": true,
+      "state": "clean (matches HEAD)"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "519f86925a81ba80678347cb926d576804e2210770db8eeefeef5feb3d87ad0a",
+      "bytes": 2341,
+      "tracked": true,
+      "state": "clean (matches HEAD)"
+    },
+    {
+      "path": "docs/caves-of-qud-marginalia.md",
+      "sha256": "8f443723852a2db19029127187af166f0ff8ce09098b0e976f80b82f1baa13ad",
+      "bytes": 9276,
+      "tracked": true,
+      "state": "clean (matches HEAD)"
+    },
+    {
+      "path": "docs/control-channel-plan.md",
+      "sha256": "815ec239db979d777d7728c3d7581397316ff629c077956420b9505ae635cc84",
+      "bytes": 21659,
+      "tracked": true,
+      "state": "clean (matches HEAD)"
+    },
+    {
+      "path": "docs/control-channel-research.md",
+      "sha256": "4b43e3eabc094e9340971fa8a974b8814c8a70285f1685a87bcd38f05c3de2a3",
+      "bytes": 12499,
+      "tracked": true,
+      "state": "clean (matches HEAD)"
+    },
+    {
+      "path": "docs/decisions.md",
+      "sha256": "a1d2ef4c88304d86844a5c9644b6cde13093078b95b549e7804c324e9726e9dc",
+      "bytes": 5813,
+      "tracked": true,
+      "state": "clean (matches HEAD)"
+    },
+    {
+      "path": "docs/design.md",
+      "sha256": "16c91713e5eb06da91a0f05bdc236e3f302c6d3c74b10614c334d608b2c3326a",
+      "bytes": 2636,
+      "tracked": true,
+      "state": "clean (matches HEAD)"
+    },
+    {
+      "path": "docs/game-assistant-porting-guide.md",
+      "sha256": "81568b950ced72e87e2c09d4ae3e8a1152fec271b5e00252d340c5c4604c26bd",
+      "bytes": 18115,
+      "tracked": true,
+      "state": "clean (matches HEAD)"
+    },
+    {
+      "path": "docs/modding.md",
+      "sha256": "51ced03b64dce032090e31f2b7e6523490306f1a8124b123f6c52a5983af3410",
+      "bytes": 3252,
+      "tracked": true,
+      "state": "clean (matches HEAD)"
+    },
+    {
+      "path": "docs/prior-art.md",
+      "sha256": "91b6723a6e46541900bc1aa9d88be86a022c49127d02cef7093fdcd4ed938394",
+      "bytes": 4021,
+      "tracked": true,
+      "state": "clean (matches HEAD)"
+    },
+    {
+      "path": "docs/save-format.md",
+      "sha256": "e4a31b5c5bb927dad786372b215fa8120319a3049c88f2cd85d28cdbbbed532d",
+      "bytes": 3645,
+      "tracked": true,
+      "state": "clean (matches HEAD)"
+    }
+  ],
+  "session_records_peer_verified": [
+    {
+      "path": "docs/sessions/2026-09-15-campaign-play.md",
+      "sha256": "2c08ca3b86fc525f8e53987c8db18618a421f23f30d6eb94d0169b359554fa88",
+      "bytes": 364983,
+      "tracked": true,
+      "git_diff_head_clean": true,
+      "head_blob": "c97c9c9d29d9537728b671c751141b794ad78b63"
+    },
+    {
+      "path": "docs/sessions/session-notes-2026-09-15.md",
+      "sha256": "74a25059a606bdb60ef017edd5627bbc98ea8c44cbacbc9e1f37431e445385cb",
+      "bytes": 3965,
+      "tracked": true,
+      "git_diff_head_clean": true,
+      "head_blob": "a2a96071cd84795c696c6f424f627b29603e859d"
+    },
+    {
+      "path": "docs/sessions/session-notes-2026-09-18.md",
+      "sha256": "17956b607be9fd76aa420eb55a22fcd0bf5e3b176fafdee094db2e5db2bbb15e",
+      "bytes": 5292,
+      "tracked": true,
+      "git_diff_head_clean": true,
+      "head_blob": "3849cad648915416e6d3a81e2f4457a0de953bdc"
+    },
+    {
+      "path": "docs/sessions/session-notes-2026-10-09.md",
+      "sha256": "66ffa76fb63cf858c15a4aeaf85b6cc379d4fee73184c997b0057491ae90db99",
+      "bytes": 3653,
+      "tracked": false,
+      "git_diff_head_clean": "vacuous: git diff HEAD is empty because the file is untracked and absent from HEAD; no committed version exists to compare",
+      "head_blob": null,
+      "worktree_blob_if_hashed": "daebde25759f170b68d18302ba5de95b771dc16b"
+    }
+  ],
+  "original_reachable_commit_count": 30,
+  "verification_limits": "Session records were hashed by the source-machine worker and selectively extracted. Full session records were not exported. Recovered design documents were checked locally."
+}

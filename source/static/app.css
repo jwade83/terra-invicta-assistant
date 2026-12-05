@@ -1,0 +1,187 @@
+/* Terra Invicta assistant — "clean control room".
+   Hierarchy comes from weight and space, not rules. Colour is semantic only:
+   the palette below is the game's own, read out of its localization files. */
+@import url("/static/inter.css");
+
+:root {
+  color-scheme: dark;
+  --bg:      #0b0d10;
+  --panel:   #12151a;
+  --raised:  #171b21;
+  --hair:    #1e2329;
+  --text:    #e6e9ee;
+  --dim:     #8a93a0;
+  --faint:   #5c6572;
+
+  /* Terra Invicta's own semantic colours. */
+  --amber:   #ec9933;
+  --alert:   #ec2100;
+  --good:    #85b260;
+  --info:    #1589ff;
+  --special: #9964ff;
+
+  --gap: 20px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  font-feature-settings: "cv05" 1, "ss01" 1;
+}
+
+/* Every number in this interface is tabular, so columns line up as they change. */
+.num, .date, .val, td, .res b, .delta { font-variant-numeric: tabular-nums; }
+
+/* ---------- header ---------- */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--hair);
+  padding: 18px 24px 14px;
+  display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+}
+header .faction { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+header .date { font-size: 19px; font-weight: 500; color: var(--amber); }
+header .meta { font-size: 13px; color: var(--dim); }
+header .status { margin-left: auto; font-size: 12px; color: var(--faint); }
+header .status.busy { color: var(--amber); }
+header .status .dot {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; margin-right: 6px; vertical-align: middle;
+}
+@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .25 } }
+header .status.busy .dot { animation: pulse 1.2s ease-in-out infinite; }
+
+/* ---------- layout ---------- */
+main {
+  max-width: 1240px; margin: 0 auto; padding: var(--gap) 24px 64px;
+  display: grid; gap: var(--gap);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+}
+@media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 16px; } }
+
+section { min-width: 0; }
+section + section { margin-top: 28px; }
+.col > section:first-child { margin-top: 0; }
+
+h2 {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--faint); margin: 0 0 12px;
+  display: flex; align-items: baseline; gap: 10px;
+}
+h2 .when { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 12px; }
+h2 .count {
+  margin-left: auto; font-weight: 400; letter-spacing: 0; text-transform: none;
+  font-size: 12px; color: var(--faint);
+}
+
+/* ---------- prose ---------- */
+.md > *:first-child { margin-top: 0; }
+.md > *:last-child { margin-bottom: 0; }
+.md p { margin: 0 0 12px; }
+.md strong { font-weight: 600; color: #fff; }
+.md h2, .md h3, .md h4 {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--amber); margin: 22px 0 8px; display: block;
+}
+/* The briefing writes its section headings as bold-only paragraphs. */
+.md p > strong:only-child {
+  display: block; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--amber); font-weight: 600; margin-top: 22px;
+}
+.md ul, .md ol { margin: 0 0 12px; padding-left: 18px; }
+.md li { margin: 0 0 6px; }
+.md li::marker { color: var(--faint); }
+.md code {
+  background: var(--raised); padding: 1px 5px; border-radius: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+}
+.md em { color: var(--dim); font-style: normal; }
+
+/* ---------- alerts ---------- */
+.alerts { display: grid; gap: 2px; }
+.alert {
+  display: grid; grid-template-columns: 3px 1fr; gap: 12px;
+  padding: 9px 0 9px 0; align-items: start;
+}
+.alert .bar { background: var(--faint); border-radius: 2px; align-self: stretch; }
+.alert.high .bar { background: var(--alert); }
+.alert.good .bar { background: var(--good); }
+.alert.info .bar { background: var(--info); }
+.alert .body { min-width: 0; }
+.alert .what { font-weight: 500; }
+.alert .why { color: var(--dim); font-size: 13px; }
+.alert.high .what { color: #fff; }
+.empty { color: var(--faint); }
+
+/* ---------- position ---------- */
+.res { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 14px 20px; }
+.res div { display: flex; flex-direction: column; gap: 1px; }
+.res span { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.res b { font-size: 17px; font-weight: 500; }
+.res .up b { color: var(--good); }
+.res .down b { color: var(--alert); }
+.res .delta { font-size: 11px; color: var(--faint); }
+
+.council { display: grid; gap: 14px; }
+.c .top { display: flex; align-items: baseline; gap: 8px; }
+.c .name { font-weight: 500; }
+.c .role { font-size: 12px; color: var(--faint); }
+.c .line { font-size: 13px; color: var(--dim); }
+.c.idle .name { color: var(--amber); }
+.c.idle .line::before { content: "idle · "; color: var(--amber); }
+
+.events { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.events li { color: var(--dim); padding: 5px 0; }
+.events li .d { color: var(--faint); margin-right: 8px; }
+
+/* ---------- ask ---------- */
+form.ask { display: flex; gap: 8px; margin: 20px 0 0; }
+input, button, textarea { font: inherit; }
+input {
+  flex: 1; min-width: 0; background: var(--panel); color: var(--text);
+  border: 1px solid var(--hair); border-radius: 6px; padding: 10px 12px;
+}
+input::placeholder { color: var(--faint); }
+input:focus { outline: none; border-color: var(--faint); }
+button {
+  background: var(--text); color: var(--bg); border: 0; border-radius: 6px;
+  padding: 10px 16px; font-weight: 600; cursor: pointer;
+}
+button.ghost { background: transparent; color: var(--dim); border: 1px solid var(--hair); font-weight: 400; }
+button:disabled { opacity: 0.4; cursor: default; }
+
+.qa { margin-top: 24px; }
+.qa .q { font-weight: 500; margin-bottom: 6px; }
+.qa .q::before { content: "— "; color: var(--faint); }
+
+details { margin-top: 20px; }
+summary { cursor: pointer; color: var(--faint); font-size: 12px; }
+summary:hover { color: var(--dim); }
+pre {
+  white-space: pre-wrap; word-break: break-word; font-size: 12px; color: var(--dim);
+  max-height: 60vh; overflow: auto; margin: 12px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.err { color: var(--alert); font-size: 13px; white-space: pre-wrap; margin-top: 12px; }
+
+/* staged actions */
+.proposals .prop { padding: .5rem .6rem; border-left: 3px solid var(--amber, #EC9933); margin-bottom: .5rem; background: rgba(255,255,255,.03); }
+.proposals .prop.executed { border-left-color: #4caf50; opacity: .8; }
+.proposals .prop.rejected, .proposals .prop.failed { border-left-color: var(--alert, #EC2100); opacity: .8; }
+.proposals .pline { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
+.proposals .pstatus { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; opacity: .7; min-width: 5.5em; }
+.proposals .odds { font-variant-numeric: tabular-nums; font-weight: 600; }
+.proposals .pwhen { margin-left: auto; opacity: .55; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.proposals .pbtns { margin-top: .4rem; display: flex; gap: .5rem; }
+.proposals .pres { margin-top: .3rem; font-size: .85rem; opacity: .85; }
+.proposals .psep { margin: .6rem 0 .3rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; opacity: .5; }

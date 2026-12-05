@@ -1,0 +1,131 @@
+{
+  "fixture": "fully synthetic",
+  "network": "blocked before project imports",
+  "game_actions": 0,
+  "checks": [
+    {
+      "check": "MCP registration count",
+      "classification": "test-verified",
+      "evidence": {
+        "count": 48,
+        "method": "Python AST",
+        "names": [
+          "campaign_state",
+          "campaign_changes",
+          "campaign_alerts",
+          "campaign_history",
+          "game_search",
+          "game_lookup",
+          "bridge_status",
+          "councilor_missions",
+          "councilor_options",
+          "mission_odds",
+          "org_market",
+          "finance",
+          "habs",
+          "research_options",
+          "space_launch_cost",
+          "propose_launch_probe",
+          "direct_invest_check",
+          "propose_direct_invest",
+          "councilor_augments",
+          "propose_augment",
+          "hab_build_check",
+          "propose_build_module",
+          "recruits",
+          "propose_recruit",
+          "research_selectable",
+          "propose_set_project",
+          "research_slots",
+          "nation_control_points",
+          "nation_diplomacy",
+          "priority_presets",
+          "propose_research_priority",
+          "propose_nation_preset",
+          "propose_nation_priorities",
+          "propose_abandon_nation",
+          "org_check",
+          "propose_buy_org",
+          "propose_sell_org",
+          "propose_end_rivalry",
+          "propose_relation_change",
+          "quicksave",
+          "continue_game",
+          "propose_mission",
+          "propose_clear_mission",
+          "propose_confirm_missions",
+          "propose_permanent_assignment",
+          "list_proposals",
+          "approve_proposal",
+          "reject_proposal"
+        ]
+      }
+    },
+    {
+      "check": "Synthetic save read and diff",
+      "classification": "test-verified",
+      "evidence": "Gzip decode, ID indexing, extraction, digest and -5 Influence delta"
+    },
+    {
+      "check": "Synthetic snapshot history",
+      "classification": "test-verified",
+      "evidence": "Duplicate save refused, earlier snapshot selected, separate campaign isolated, rewind flagged"
+    },
+    {
+      "check": "Proposal creation",
+      "classification": "test-verified",
+      "evidence": "Pending row with preview and zero simulated writes"
+    },
+    {
+      "check": "Rejected proposal",
+      "classification": "test-verified",
+      "evidence": "Approval raises ValueError with zero simulated writes"
+    },
+    {
+      "check": "Sequential approval",
+      "classification": "test-verified",
+      "evidence": "One simulated write, executed status, sequential duplicate refused"
+    },
+    {
+      "check": "Stale preview gap",
+      "classification": "test-verified",
+      "evidence": {
+        "preview": {
+          "slots": [
+            {
+              "slot": 0,
+              "weight": 2
+            }
+          ]
+        },
+        "state_before_approval": 0,
+        "observed": "Approval still executes in the stub",
+        "acceptance_test": "stale proposal must be refused",
+        "acceptance_status": "not implemented"
+      }
+    },
+    {
+      "check": "Unavailable preview gap",
+      "classification": "test-verified",
+      "evidence": "Preview error remains approvable and the stub executes"
+    },
+    {
+      "check": "Lost response gap",
+      "classification": "test-verified",
+      "evidence": "Stored status is failed although the stub changed state before raising"
+    }
+  ],
+  "limits": [
+    "No Unity/BepInEx runtime",
+    "No live game or original campaign",
+    "No concurrent approval test",
+    "No performance or campaign outcome comparison"
+  ],
+  "run": {
+    "date_pacific": "2026-12-04",
+    "python": "3.12.4",
+    "system": "Darwin",
+    "machine": "arm64",
+    "source_commit": "3a12b745bdb0d906673e1e46324467670ecbe438"
+  }
+}

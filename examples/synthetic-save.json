@@ -1,0 +1,30 @@
+{
+  "fixture_notice": "Entirely synthetic schema example. No original save or game asset is included.",
+  "gamestates": {
+    "Synthetic.TIPlayerState": [
+      {"Key": {"value": 1}, "Value": {"isAI": false, "faction": {"value": 2}}}
+    ],
+    "Synthetic.TIFactionState": [
+      {"Key": {"value": 2}, "Value": {
+        "displayName": "Synthetic faction",
+        "templateName": "SyntheticFaction",
+        "resources": {"Influence": 80, "Money": 100},
+        "assessedAlienHateOfMe": 0
+      }}
+    ],
+    "Synthetic.TITimeState": [
+      {"Key": {"value": 3}, "Value": {
+        "currentDateTime": {"year": 2040, "month": 1, "day": 1},
+        "daysInCampaign": 1,
+        "masterMetaTemplateName": "SyntheticScenario"
+      }}
+    ],
+    "Synthetic.TIGlobalValuesState": [
+      {"Key": {"value": 4}, "Value": {
+        "realWorldCampaignStart": {"year": 2040, "month": 1, "day": 1},
+        "difficulty": 0,
+        "latestSaveVersion": "synthetic"
+      }}
+    ]
+  }
+}

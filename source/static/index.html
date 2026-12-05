@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terra Invicta</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <span class="faction" id="faction">—</span>
+  <span class="date" id="date"></span>
+  <span class="meta" id="meta"></span>
+  <span class="status" id="status"><span class="dot"></span><span id="statustext"></span></span>
+</header>
+
+<main>
+  <div class="col">
+    <section>
+      <h2>Briefing <span class="when" id="btime"></span></h2>
+      <div class="md" id="briefing"><span class="empty">Waiting for a save.</span></div>
+      <form class="ask" id="askform">
+        <input id="q" placeholder="Ask about this position" autocomplete="off">
+        <button id="ask">Ask</button>
+        <button type="button" class="ghost" id="rebrief">Re-brief</button>
+      </form>
+      <div id="qa"></div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section>
+      <h2>Proposals <span class="count" id="propcount"></span></h2>
+      <div class="proposals" id="proposals"><span class="empty">Nothing staged.</span></div>
+    </section>
+
+    <section>
+      <h2>Alerts <span class="count" id="alertcount"></span></h2>
+      <div class="alerts" id="alerts"><span class="empty">Nothing yet.</span></div>
+    </section>
+
+    <section>
+      <h2>Resources</h2>
+      <div class="res" id="res"></div>
+    </section>
+
+    <section>
+      <h2>Council</h2>
+      <div class="council" id="council"></div>
+    </section>
+
+    <section>
+      <h2>Log</h2>
+      <ul class="events" id="events"></ul>
+    </section>
+
+    <section>
+      <h2>Detail</h2>
+      <details><summary>Change report</summary><pre id="changes"></pre></details>
+      <details><summary>Full state digest — what the assistant reads</summary><pre id="digest"></pre></details>
+      <div class="err" id="err"></div>
+    </section>
+  </div>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

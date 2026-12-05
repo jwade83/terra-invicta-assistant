@@ -1,0 +1,242 @@
+{
+  "verified_on": "2026-12-04",
+  "source_head": "3a12b745bdb0d906673e1e46324467670ecbe438",
+  "source_branch": "main",
+  "source_remotes": "none configured",
+  "commit_count": 30,
+  "exported_files": [
+    {
+      "path": "source/tiassist/__init__.py",
+      "original_path": "tiassist/__init__.py",
+      "sha256": "4c1eefbdca6593082e9f2b2d2df4f1846ff68008be02dddf587ff7dd127a8cf1",
+      "bytes": 107,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/__main__.py",
+      "original_path": "tiassist/__main__.py",
+      "sha256": "da92ccaa7e678c323bdec7b128978e93dc39aacb8429bd2bb43e985a15edb042",
+      "bytes": 9441,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/actions.py",
+      "original_path": "tiassist/actions.py",
+      "sha256": "8c9d3c2ad5f4c60d11e07772442b1d7066d1d3f2e7689a28e47aacdb3866b2a8",
+      "bytes": 12409,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/bridge.py",
+      "original_path": "tiassist/bridge.py",
+      "sha256": "2c6ba0b61d715c509158d8db0f14c1224fcddbe723599c72e27d9fc91e3700e9",
+      "bytes": 11808,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/config.py",
+      "original_path": "tiassist/config.py",
+      "sha256": "a03943db3e29023b1afbe5a2b872cce105090b290b7973fe4a6439d1dc82af6e",
+      "bytes": 4271,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/diff.py",
+      "original_path": "tiassist/diff.py",
+      "sha256": "a09b7c45369d6cd1d4e1f58c6e9a8cd7441972a8bff89b060693dcd33fbafa08",
+      "bytes": 17293,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/digest.py",
+      "original_path": "tiassist/digest.py",
+      "sha256": "3001fa51e5da54f0aac6d6b1e557e12752bdc6b5a5397576f84a53cfbed6b21f",
+      "bytes": 6387,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/history.py",
+      "original_path": "tiassist/history.py",
+      "sha256": "beaa688f6f49b907c8c55f25139e79cf2b905b908fe096558bceb9fc0bc4294e",
+      "bytes": 4221,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/llm.py",
+      "original_path": "tiassist/llm.py",
+      "sha256": "4cd66d3b757011875979ad520d463a062da46f8c5236472696c6e01bd0bed921",
+      "bytes": 10954,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/mcp_server.py",
+      "original_path": "tiassist/mcp_server.py",
+      "sha256": "83a47a02d3c60e69c9432145d6977436d05e138bddd551029b22183688195bf2",
+      "bytes": 26562,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/names.py",
+      "original_path": "tiassist/names.py",
+      "sha256": "f38b9193be10eacdc13229aecfb3ead7518b5f8512fe460a9948daa100f3357a",
+      "bytes": 2687,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/notify.py",
+      "original_path": "tiassist/notify.py",
+      "sha256": "3ce0c68704079a8d8fb991f7c38be05bc11296bdc0befd6e0c4d021b63ef6787",
+      "bytes": 4112,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/parse.py",
+      "original_path": "tiassist/parse.py",
+      "sha256": "8e357887e0c882b5dead8e7aff5915e2438153541c12d1302cb54445b840c407",
+      "bytes": 13649,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/proposals.py",
+      "original_path": "tiassist/proposals.py",
+      "sha256": "b5f902caf8e1bc418088ef1047525a097f362748abdb4801604aad22a7ca0590",
+      "bytes": 3822,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/reference.py",
+      "original_path": "tiassist/reference.py",
+      "sha256": "675f37b8bc524f3f94a3670cf9532aab1f53e63ea80db0e9e028924426539ebe",
+      "bytes": 4044,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/saves.py",
+      "original_path": "tiassist/saves.py",
+      "sha256": "cfc92ba46b1abdad83bb1c12508fd6b8ef04de3b589bbb07785f1110f11bad81",
+      "bytes": 2583,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/server.py",
+      "original_path": "tiassist/server.py",
+      "sha256": "c528211dd4277cba2c24c210c3606431a3778bbfe3e70f28b47f18a74f7675cb",
+      "bytes": 5208,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist/session.py",
+      "original_path": "tiassist/session.py",
+      "sha256": "cff0e364caae83a323bc92ffbeabde6abe9a026516674256cf1bcee666b47c77",
+      "bytes": 7774,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/static/app.css",
+      "original_path": "static/app.css",
+      "sha256": "3cbf2bf59756e4e67f745637ca717fd56e4106b0f05aadb51fc5909b4a88cb4f",
+      "bytes": 7576,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/static/inter.css",
+      "original_path": "static/inter.css",
+      "sha256": "735e73f1b1677f0e01a79415ed76dbafa08dda43d3209128fe5b20e50e7bb940",
+      "bytes": 2936,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/static/app.js",
+      "original_path": "static/app.js",
+      "sha256": "c0b1356a174d0074ec5fbe8618e487a1dbfccabc8260b32fba79225ee6145abb",
+      "bytes": 7732,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/static/index.html",
+      "original_path": "static/index.html",
+      "sha256": "01cb8acc70308d29525a340e879e03982a02aecf234e078a109f91f1d5a4cc8f",
+      "bytes": 2022,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/plugin/TIAssistBridge/Plugin.cs",
+      "original_path": "plugin/TIAssistBridge/Plugin.cs",
+      "sha256": "e8e886c286b6e631fef5b9250e9e30e8b9d0aaa755f7f45b64192100fa884c90",
+      "bytes": 3367,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/plugin/TIAssistBridge/Router.cs",
+      "original_path": "plugin/TIAssistBridge/Router.cs",
+      "sha256": "560b0690d6fa57c6c9008c51e391b21acd8b61f3a0ce134878b704933aefe083",
+      "bytes": 23670,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/plugin/TIAssistBridge/Writes.cs",
+      "original_path": "plugin/TIAssistBridge/Writes.cs",
+      "sha256": "d07d414d6f62b4bfaafcc056d505e2f765f6116bff5f3eb314b9897e3a960b7e",
+      "bytes": 72346,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/plugin/TIAssistBridge/TIAssistBridge.csproj",
+      "original_path": "plugin/TIAssistBridge/TIAssistBridge.csproj",
+      "sha256": "42fe6994efca6c4a14bc6f2b51100478bddd03255abf1e1792ddceda4824de82",
+      "bytes": 1884,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/requirements.txt",
+      "original_path": "requirements.txt",
+      "sha256": "87c9e34ba084d1ea000e17fe0a0a8e871f867017fc01dd57c88915319b47bf51",
+      "bytes": 198,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    },
+    {
+      "path": "source/tiassist.sh",
+      "original_path": "tiassist.sh",
+      "sha256": "370f3ee8b337caa8b9faa45f3ccdbfa60287cce6c1f973ba07933fcf13ecc464",
+      "bytes": 321,
+      "original_commit": "3a12b745bdb0d906673e1e46324467670ecbe438",
+      "transform": "none"
+    }
+  ],
+  "exclusions": [
+    "original git history",
+    "all build outputs",
+    "game assets and templates",
+    "saves and campaign databases",
+    "full transcripts",
+    "original operator configurations",
+    "third-party font binaries"
+  ]
+}
