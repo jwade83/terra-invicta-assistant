@@ -1,0 +1,67 @@
+{
+  "id": "p-000001",
+  "created": 0.0,
+  "action": "set_research_priority",
+  "params": {
+    "slot": 0,
+    "value": 3
+  },
+  "summary": "Set research slot 0 priority to 3 (0\u20133)",
+  "preview": {
+    "faction": "Synthetic faction",
+    "slots": [
+      {
+        "slot": 0,
+        "kind": "tech",
+        "unlocked": true,
+        "lockedBy": null,
+        "project": null,
+        "weight": 1
+      },
+      {
+        "slot": 1,
+        "kind": "tech",
+        "unlocked": true,
+        "lockedBy": null,
+        "project": null,
+        "weight": 1
+      },
+      {
+        "slot": 2,
+        "kind": "tech",
+        "unlocked": true,
+        "lockedBy": null,
+        "project": null,
+        "weight": 1
+      },
+      {
+        "slot": 3,
+        "kind": "project (HQ)",
+        "unlocked": true,
+        "lockedBy": null,
+        "project": null,
+        "weight": 1
+      },
+      {
+        "slot": 4,
+        "kind": "project (org-granted)",
+        "unlocked": true,
+        "lockedBy": null,
+        "project": null,
+        "weight": 1
+      },
+      {
+        "slot": 5,
+        "kind": "project (hab-granted)",
+        "unlocked": true,
+        "lockedBy": null,
+        "project": null,
+        "weight": 1
+      }
+    ]
+  },
+  "status": "pending",
+  "decided": null,
+  "executed": null,
+  "result": null
+}

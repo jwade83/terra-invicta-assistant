@@ -2,6 +2,8 @@
 
 **A second screen that brings Terra Invicta’s saved state and live mechanics into Claude Code so the player can examine a decision, review a proposal and inspect what followed.**
 
+Coming from the civ6-mcp discussion? **[Start with the response to Liam’s December 4 reply](docs/civ6-mcp-response.md)**. It maps his four points to the existing implementation and shows the current proposal, diff and alert formats for comparison.
+
 John wanted the right to choose the next global technology. The Resistance was spending research across several goals, while another faction held the lead that determined who would make that choice. Claude combined the live contribution ledger, research weights and faction projects, then proposed temporarily pausing projects to concentrate research. John approved in chat. The first attempt lost the pick. A later transcript records John winning a choice, selecting **Unity Movements** in the game UI and restoring project funding. [Decision and evidence limits](docs/case-study.md)
 
 That is the premise of this project. The interface exposes mechanics. The assistant helps interpret which changes matter together, given the player’s intent and uncertainty. John’s decisions remain part of the record. The recovered implementation supports that workflow through staged proposals, with important limits to how approval and outcomes are enforced. [Approval boundaries](docs/architecture.md#approval-and-outcome-boundaries)
@@ -30,6 +32,7 @@ The source snapshot is tied to original commit **`3a12b745bdb0d906673e1e46324467
 
 | If you have… | Start here |
 | --- | --- |
+| Liam’s reply to Discussion #23 | [Current formats and comparison questions](docs/civ6-mcp-response.md) |
 | Two minutes | [Five-screen walkthrough](docs/walkthrough.md) |
 | A question about the actual decision | [Research case and independent mission-save example](docs/case-study.md) |
 | An engineering question | [Architecture, approval and failure modes](docs/architecture.md) |
@@ -46,8 +49,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify_offline.py
 
 The check uses a synthetic save, temporary SQLite stores and a synthetic bridge. It blocks network connections before importing project modules. It exercises parsing, diffs, snapshot isolation, staging, rejection and sequential approval. It also demonstrates three existing gaps — stale previews remain approvable, unavailable previews remain approvable, and a lost response can produce a failed record after a simulated state change. [Results](evidence/offline-results.json)
 
-## Where the work goes next
+## Compare with civ6-mcp
 
-The next useful unit is a bounded phase with an explicit intent, a reviewed set of actions and an observed result. Original notes proposed batching, better narration and a short playbook. Liam Wilkinson’s later feedback added per-call capability checks and sharpened the portability question. The roadmap keeps those origins visible and treats outcome comparison as future work. [Roadmap](docs/roadmap.md)
+Liam’s December 4 reply invited a comparison of the formats each project uses. The response page presents the Terra Invicta proposal record, its game-specific previews, the existing save diff and ranked alerts. It identifies the phase report and playbook as future directions. This gives the discussion a concrete source-backed starting point. [Response and formats](docs/civ6-mcp-response.md) · [Original discussion](https://github.com/lmwilki/civ6-mcp/discussions/23#discussioncomment-20148403)
+
+Original ideas, Liam’s feedback and suggestions from verification are recorded separately in the [roadmap](docs/roadmap.md).
 
 Terra Invicta is by Pavonis Interactive. The project has no recovered license grant. Game binaries, templates, assets, raw saves and bundled font binaries are excluded. [Rights and provenance](RIGHTS.md)
